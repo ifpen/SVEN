@@ -114,10 +114,7 @@ class Blade:
         Advect the wake nodes based on the wind velocity and induced velocities
         using a forward Euler scheme.
         """
-
-        wind = np.zeros(3)
-        wind[0] = uInfty
-        self.wakeNodes += wind*timeStep + self.wakeNodesInductions*timeStep
+        self.wakeNodes += uInfty * timeStep + self.wakeNodesInductions * timeStep
         return
 
     def storeOldGammaBound(self, gammas):
@@ -173,13 +170,10 @@ class Blade:
         """
 
         relax = 0.05
-
-        uWind = np.zeros(3)
-        uWind[0] = uInfty
-
         uEffective = (
-            uWind - self.centersTranslationVelocity + nearWakeInducedVelocities + 
-            self.inductionsFromWake)
+            uInfty - self.centersTranslationVelocity + nearWakeInducedVelocities + 
+            self.inductionsFromWake
+            )
 
         r = R.from_matrix(self.centersOrientationMatrix)
         uEffectiveInElementRef = r.apply(uEffective, inverse=True)
