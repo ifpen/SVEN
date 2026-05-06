@@ -163,13 +163,12 @@ class Blade:
         return
 
 
-    def estimateGammaBound(self, uInfty, nearWakeInducedVelocities):
+    def estimateGammaBound(self, uInfty, nearWakeInducedVelocities, relax=0.05):
         """
         Estimates bound circulation associated to each blade section based on 
         blade-element theory and Kutta-Joukowski theorem.
         """
 
-        relax = 0.05
         uEffective = (
             uInfty - self.centersTranslationVelocity + nearWakeInducedVelocities + 
             self.inductionsFromWake
