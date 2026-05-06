@@ -1,7 +1,6 @@
 name : sven
 channels: 
   - conda-forge
-  - defaults
 
 dependencies: 
   - python=3.12.2
@@ -10,4 +9,4 @@ dependencies:
   - matplotlib
   - numba 
   - pycuda
-  - cudatoolkit=11.8.0
+  - cuda-toolkit=12.6.0

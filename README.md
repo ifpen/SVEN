@@ -32,16 +32,29 @@ More information on the implemented models can be found in [Le Guern's Thesis](h
 This library requires CUDA for GPU acceleration. To set up CUDA: 
 
 - Download and install the [CUDA Toolkit](https://developer.nvidia.com/cuda-downloads) from NVIDIA.
-- Ensure the installed version matches the one specified in `environment.yaml` (e.g., `11.8.0`).
+- Ensure the installed version matches the one specified in `environment.yaml` (e.g., `12.6.0`).
 
 
 **2. Prepare the environment**
 
-Run the following command to create the Conda environment:
+- Using conda:
 
-```bash
-conda env create -f environment.yaml
-```
+  Run the following command to create the conda environment:
+
+  ```bash
+  conda env create -f environment.yaml
+  ```
+
+or 
+
+-  Using venv + pip:
+
+  ```bash
+  python -m venv .sven
+  source .sven/bin/activate
+  pip install -r requirements.txt
+  ```
+
 
 **3. Set up environment variables for CUDA**
 
@@ -59,9 +72,18 @@ source ~/.bashrc
 
 **4. Activate the environment**
 
-```bash
-conda activate sven
-```
+
+- Using conda:
+  
+  ```bash
+  conda activate sven
+  ```
+
+- Using venv:
+
+  ```bash
+  source .sven/bin/activate
+  ```
 
 # Installation and run
 

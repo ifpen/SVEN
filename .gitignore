@@ -9,3 +9,6 @@ examples/ellipticalWing/elliptical_cse_plot.png
 examples/newMexico/ForceComparison.png
 examples/VAWT/*.png
 **/__pycache__/
+
+# venv
+.sven/
