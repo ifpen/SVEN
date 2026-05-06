@@ -1,6 +1,7 @@
 numpy==1.26.4
 scipy==1.17.1
 matplotlib==3.10.9
+PyQt5==5.15.10 # for iteractive plot
 numba==0.65.1
 pycuda==2024.1
 cuda-toolkit==12.6.0
