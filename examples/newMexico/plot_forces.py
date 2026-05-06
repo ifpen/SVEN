@@ -89,7 +89,7 @@ plt.subplots_adjust(top=0.85)
 # -------------------------
 def update_sven_plot(event=None):
     try:
-        files = glob.glob(f'./outputs/bladeForces_case_{case_str}_*.dat')
+        files = glob.glob(f'./outputs/u{case_str}/bladeForces_*.dat')
         if not files:
             print(f"Aucun fichier trouvé pour le cas {case_str} m/s.")
             return
