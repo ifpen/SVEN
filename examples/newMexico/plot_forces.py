@@ -50,7 +50,7 @@ col_map = {
 }
 x_col, fn_col, ft_col = col_map[case_str]
 
-data_castor = np.genfromtxt('CASTOR_data.dat', skip_header=3)
+data_castor = np.genfromtxt('ref/castor_axial.dat', skip_header=3)
 x_castor = data_castor[:, x_col]
 fn_castor = data_castor[:, fn_col]
 ft_castor = data_castor[:, ft_col]

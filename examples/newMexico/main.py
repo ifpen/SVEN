@@ -7,12 +7,12 @@ import setup
 
 # inflow velocity
 
-cases = ["u15"]#, "10", "24"]
+cases = ["tsr010_yaw015"]#, "10", "24"]
 cases_map = {
-    'u10':dict(windVelocity = 10.05, density = 1.197, yaw = 0.0),
-    'u15':dict(windVelocity = 15.06, density = 1.191, yaw = 0.0),
-    'u24':dict(windVelocity = 24.05, density = 1.195, yaw = 0.0),
-    'u15_yaw30':dict(windVelocity = 24.05, density = 1.195, yaw = 30.0),
+    "u10": dict(windVelocity = 10.05, density = 1.197, yaw = 0.0),
+    "u15": dict(windVelocity = 15.06, density = 1.191, yaw = 0.0),
+    "u24": dict(windVelocity = 24.05, density = 1.195, yaw = 0.0),
+    "tsr010_yaw015": dict(windVelocity = 10.016, density = 1.198, yaw = 15.0),
 }
 
 
@@ -35,7 +35,7 @@ forcesPostProcess = True
 
 for caseID in cases:
 
-    windVelocity, density, yaw = cases_map[f'{caseID}'].values()
+    windVelocity, density, yaw = cases_map[f"{caseID}"].values()
     Blades, WindTurbine, uInfty, density = setup.define(
         windVelocity,yaw,density,nearWakeLength
         )
@@ -46,7 +46,7 @@ for caseID in cases:
 
 
     # Post-processing directory
-    outDir = f'outputs/{caseID}'
+    outDir = f"outputs/{caseID}"
     os.makedirs(outDir,exist_ok=True)
 
     setup.solve(
