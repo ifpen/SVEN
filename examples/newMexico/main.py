@@ -130,6 +130,7 @@ innerIter  = 12 # Iterations for GammaBound convergence
 # Choose if you want post process files to be written 
 
 wakePostProcess = True
+outputFrequency = 100
 forcesPostProcess = True
 
 
@@ -174,7 +175,7 @@ for caseID in cases:
 
         
 
-        if(wakePostProcess):
+        if wakePostProcess and it % outputFrequency == 0:
             write_blade_tp(Blades, outDir, it)
             write_filaments_tp(Blades, outDir, it)
 
