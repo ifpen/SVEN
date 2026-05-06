@@ -16,7 +16,7 @@ from scipy import interpolate
 
 
 
-def NewMexicoWindTurbine(windVelocity,density,nearWakeLength):
+def define(windVelocity,yaw,density,nearWakeLength):
     sign = -1.
     hubRadius = 0.210
     nBlades = 3
@@ -52,8 +52,14 @@ def NewMexicoWindTurbine(windVelocity,density,nearWakeLength):
     blades = myWT.initializeTurbine(
         nodesRadius, nodesChord, nearWakeLength, centersAirfoils, 
         nodesTwistAngles, myWT.nBlades)
+    
+    yaw_rad = np.deg2rad(yaw)
+    inflow = np.array(
+        [windVelocity*np.cos(yaw_rad), windVelocity*np.sin(yaw_rad), 0.0],
+        dtype=np.float32
+        )
 
-    return blades, myWT, windVelocity, density, 0.01, 1e-4
+    return blades, myWT, inflow, density
 
 # -----------------------------------------------------------------------------
 # Some functions for filament outputs 
