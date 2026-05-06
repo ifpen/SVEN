@@ -5,8 +5,9 @@ import numpy as np
 import setup
 
 
+# inflow velocity
 
-cases = ["15"]#, "10", "24"] # wind velocity
+cases = ["u15"]#, "10", "24"]
 cases_map = {
     'u10':dict(windVelocity = 10.05, density = 1.197, yaw = 0.0),
     'u15':dict(windVelocity = 15.06, density = 1.191, yaw = 0.0),
@@ -34,7 +35,7 @@ forcesPostProcess = True
 
 for caseID in cases:
 
-    windVelocity, density, yaw = cases_map[f'u{caseID}'].values()
+    windVelocity, density, yaw = cases_map[f'{caseID}'].values()
     Blades, WindTurbine, uInfty, density = setup.define(
         windVelocity,yaw,density,nearWakeLength
         )
@@ -45,8 +46,7 @@ for caseID in cases:
 
 
     # Post-processing directory
-    outDir = f'outputs/u{caseID}'
-    if yaw > 0.0: outDir += f'_yaw{yaw:d}'
+    outDir = f'outputs/{caseID}'
     os.makedirs(outDir,exist_ok=True)
 
     setup.solve(
