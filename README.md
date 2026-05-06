@@ -47,7 +47,7 @@ This library requires CUDA for GPU acceleration. To set up CUDA:
 
 or 
 
--  Using venv + pip:
+- Using venv + pip:
 
   ```bash
   python -m venv .sven
